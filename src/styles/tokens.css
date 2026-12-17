@@ -1,0 +1,40 @@
+:root {
+  --navy: #14171f;
+  --slate: #3c4a5c;
+  --orange: #ff7a1a;
+  --paper: #f7f4ef;
+
+  --bg: var(--navy);
+  --surface: var(--slate);
+  --accent: var(--orange);
+  --text: var(--paper);
+
+  --text-muted: color-mix(in srgb, var(--paper) 80%, var(--slate));
+  --well: color-mix(in srgb, var(--navy) 72%, var(--slate));
+  --surface-hover: color-mix(in srgb, var(--slate) 88%, var(--paper));
+  --line: color-mix(in srgb, var(--slate) 78%, var(--paper));
+  --line-soft: color-mix(in srgb, var(--slate) 90%, var(--paper));
+  --veil: color-mix(in srgb, var(--paper) 9%, transparent);
+  --accent-soft: color-mix(in srgb, var(--orange) 20%, transparent);
+
+  --font-display: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --radius-panel: 4px;
+  --radius-well: 3px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --rail-width: 248px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 140ms;
+  --slow: 420ms;
+}
