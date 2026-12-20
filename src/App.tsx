@@ -1,5 +1,8 @@
+
+
 import { useEffect, useRef } from "react";
 import type { ReactElement } from "react";
+import { Routes, Route } from "react-router-dom";
 import { BeansView } from "./components/BeansView";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { JournalView } from "./components/JournalView";
@@ -9,7 +12,9 @@ import { StudioView } from "./components/StudioView";
 import { useJournal, useTasteMemory } from "./lib/data";
 import { useRoute } from "./lib/router";
 
-const Routes = function (): ReactElement {
+import Register from "./components/Authentication/Register";
+
+const AppRoutes = function (): ReactElement {
   const route = useRoute();
   const journal = useJournal();
   const taste = useTasteMemory();
@@ -46,7 +51,10 @@ const Routes = function (): ReactElement {
 const App = function (): ReactElement {
   return (
     <ErrorBoundary>
-      <Routes />
+      <Routes>
+        <Route path="/" element={<Register />} />
+        <Route path="*" element={<AppRoutes />} />
+      </Routes>
     </ErrorBoundary>
   );
 };

@@ -1,3 +1,7 @@
+
+@import "tailwindcss";
+
+
 .shell {
   display: grid;
   grid-template-columns: var(--rail-width) minmax(0, 1fr);

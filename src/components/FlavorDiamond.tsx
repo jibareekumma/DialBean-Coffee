@@ -26,7 +26,7 @@ export const FlavorDiamond = function ({ profile }: FlavorDiamondProps): ReactEl
     point(1, profile.sweetness),
     point(2, profile.bitterness),
     point(3, profile.acidity),
-  ].join(" ");
+  ].join(" "); 
   return (
     <svg
       viewBox="0 0 220 220"
