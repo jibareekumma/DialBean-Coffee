@@ -1,6 +1,8 @@
 
+
 import type { ReactElement } from "react";
 import "../styles/Home.scss";
+
 
 
 import logoIcon from "/icons/icon-logo.png"
@@ -25,6 +27,7 @@ import instagram from "/icons/ig.png"
 import x from "/icons/x.png"
 import github from "/icons/github.png"
 import tiktok from "/icons/tiktok.png"
+import { useNavigate } from "react-router-dom";
 
 const navLinks = ["Home", "About", "Menu", "Our Coffee", "Contact"];
 
@@ -64,6 +67,7 @@ const socials = [
 ];
 
 const Home = function (): ReactElement {
+  const navigate = useNavigate();
   return (
     <div className="home flex flex-col">
       <header className="home-header">
@@ -112,7 +116,11 @@ const Home = function (): ReactElement {
              <img src={bag} 
               className="upper-dsk-icon" alt="" /> 
             </button>
-            <button className="home-order-button" type="button">
+                       <button
+              className="home-order-button"
+              type="button"
+              onClick={() => navigate("/register")}
+            >
               Order Now
             </button>
             <button
