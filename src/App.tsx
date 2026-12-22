@@ -12,6 +12,7 @@ import { StudioView } from "./components/StudioView";
 import { useJournal, useTasteMemory } from "./lib/data";
 import { useRoute } from "./lib/router";
 
+import Home from "./components/Home";
 import Register from "./components/Authentication/Register";
 
 const AppRoutes = function (): ReactElement {
@@ -52,7 +53,8 @@ const App = function (): ReactElement {
   return (
     <ErrorBoundary>
       <Routes>
-        <Route path="/" element={<Register />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/register" element={<Register />} />
         <Route path="*" element={<AppRoutes />} />
       </Routes>
     </ErrorBoundary>

@@ -12,3 +12,28 @@ $color-field: #fcf8f3;
 $color-shadow: rgba(0, 0, 0, 0.14);
 $color-green-placeholder: #22c55e;
 $color-black-placeholder: #000000;
+
+$color-bg-dark: #0a0a0a;
+$color-surface-dark: #141414;
+$color-surface-dark-alt: #1b1b1b;
+$color-border-dark: #2a2a2a;
+$color-text-soft-light: #b9b1a8;
+$color-orange-light: #ff9d4d;
+$color-orange-glow: rgba(255, 122, 26, 0.35);
+$color-orange-tint: rgba(255, 122, 26, 0.12);
+$color-overlay-dark: rgba(10, 10, 10, 0.72);
+$color-white-faint: rgba(255, 255, 255, 0.08);
+
+
+$orange-light-filter: brightness(0) 
+saturate(100%) invert(68%) 
+sepia(65%) saturate(600%) hue-rotate(333deg) 
+brightness(101%) contrast(101%);
+
+
+$filter-orange-glow: brightness(0) saturate(100%) 
+invert(56%) sepia(93%) saturate(1200%) 
+hue-rotate(343deg) 
+brightness(101%) contrast(101%);
+
+$filter-white: brightness(0) invert(1);

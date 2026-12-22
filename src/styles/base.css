@@ -21,7 +21,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-body);
+  /* font-family: var(--font-body); */
   font-size: 1rem;
   font-family: fira-sans;
   line-height: 1.55;
