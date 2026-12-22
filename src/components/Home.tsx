@@ -149,13 +149,13 @@ const Home = function (): ReactElement {
               Premium coffee. Exceptional taste. Delivered to your moments.
             </p>
             <div className="home-hero-actions flex items-center">
-              <button
-                className="home-primary-button flex items-center"
-                type="button"
-              >
-                <span className="home-button-label">Order Now →</span>
-                
-              </button>
+             <button
+  className="home-primary-button flex items-center"
+  type="button"
+  onClick={() => navigate("/register")}
+>
+  <span className="home-button-label">Order Now →</span>
+</button>
               <button
                 className="home-watch-button flex items-center"
                 type="button"
