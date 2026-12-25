@@ -150,12 +150,11 @@ const Home = function (): ReactElement {
             </p>
             <div className="home-hero-actions flex items-center">
              <button
-  className="home-primary-button flex items-center"
-  type="button"
-  onClick={() => navigate("/register")}
->
-  <span className="home-button-label">Order Now →</span>
-</button>
+             onClick={() => navigate("/register")}
+            className="home-primary-button flex items-center"
+            type="button">
+            <span className="home-button-label">Order Now →</span>
+            </button>
               <button
                 className="home-watch-button flex items-center"
                 type="button"
@@ -232,8 +231,9 @@ const Home = function (): ReactElement {
               className="home-outline-button flex items-center"
               type="button"
             >
-              <span className="home-button-label">Learn More →</span>
-             
+              <span className="home-button-label"
+                onClick = {() => navigate("/register")}
+              >Learn More →</span>
             </button>
           </div>
         </div>
@@ -248,7 +248,9 @@ const Home = function (): ReactElement {
             </div>
             <a className="home-menu-link flex items-center" href="#">
               <span className="home-menu-link-long">Explore our full menu</span>
-              <span className="home-menu-link-short">Explore all →</span>
+              <span className="home-menu-link-short"
+                onClick = { () => navigate("/register")}
+              >Explore all →</span>
               
             </a>
           </div>

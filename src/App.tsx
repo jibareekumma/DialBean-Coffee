@@ -14,6 +14,7 @@ import { useRoute } from "./lib/router";
 
 import Home from "./components/Home";
 import Register from "./components/Authentication/Register";
+import Login from "./components/Authentication/Login";
 
 const AppRoutes = function (): ReactElement {
   const route = useRoute();
@@ -23,7 +24,7 @@ const AppRoutes = function (): ReactElement {
   const first = useRef(true);
 
   useEffect(() => {
-    if (first.current) {
+    if (first.current) {   
       first.current = false;
       return;
     }
@@ -55,6 +56,7 @@ const App = function (): ReactElement {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
         <Route path="*" element={<AppRoutes />} />
       </Routes>
     </ErrorBoundary>

@@ -1,4 +1,6 @@
+
 import { useState } from "react";
+import type { FormEvent, ReactElement } from "react";
 import "../../styles/authentication/Register.scss";
 
 import usernameIcon from "/icons/username.png"
@@ -6,11 +8,38 @@ import mailIcon from "/icons/mail.png"
 import passwordIcon from "/icons/password.png"
 import eyeIcon from "/icons/eye.png"
 import googleIcon from "/icons/google.png"
+import { useNavigate } from "react-router-dom";
+import { authenticate } from "../../lib/auth";
 
-const Register = function () {
+const Register = function (): ReactElement {
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const navigate = useNavigate();
+
+    const handleSubmit = async function (event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        setError("");
+        setLoading(true);
+
+        try {
+            await authenticate("register", {
+                full_name: form.get("fullname"),
+                email: form.get("email"),
+                password: form.get("password"),
+                confirm_password: form.get("confirmPassword"),
+            }, false);
+            navigate("/app#/studio", { replace: true });
+        } catch (err) {
+            setError(err instanceof Error ? err.message : "Something went wrong.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
 
@@ -51,7 +80,7 @@ const Register = function () {
                     </div>
 
 
-                    <form className="register-form">
+                    <form className="register-form" onSubmit={handleSubmit}>
 
                         <div className="register-field flex items-center">
 
@@ -170,12 +199,20 @@ const Register = function () {
                         </div>
 
 
+                        {error && (
+                            <p className="register-error text-sm text-red-500" role="alert">
+                                {error}
+                            </p>
+                        )}
+
+
                         <button
                             type="submit"
                             className="register-submit-button w-full flex items-center justify-center"
+                            disabled={loading}
                         >
 
-                            Create account
+                            {loading ? "Creating account..." : "Create account"}
 
                             <span className="register-submit-icon">
                                 →
@@ -214,7 +251,9 @@ const Register = function () {
                             <p>
                                 Already have an account?{" "}
 
-                                <a href="/login">
+                                <a
+                                    onClick={() => navigate("/login")}
+                                >
                                     Sign in
                                 </a>
                             </p>
@@ -241,21 +280,9 @@ const Register = function () {
 
                         </div>
 
-
-                        {/* <button
-                            type="button"
-                            className="register-mobile-menu flex md:hidden items-center justify-center"
-                            aria-label="Open menu"
-                        >
-
-                            <span className="icon-placeholder"></span>
-
-                        </button> */}
-
                     </div>
 
-                <div className="register-image-placeholder 
-                relative flex flex-1 items-center justify-center">
+                    <div className="register-image-placeholder relative flex flex-1 items-center justify-center">
 
                     </div>
 

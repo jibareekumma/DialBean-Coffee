@@ -1,12 +1,13 @@
 
 
+
 @import "./Variables.scss";
 
 .home {
   min-height: 100vh;
   background-color: $color-bg-dark;
   color: $color-cream;
-  overflow-x: hidden;
+  // overflow-x: hidden;
 
   a {
     color: inherit;
