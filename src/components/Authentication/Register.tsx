@@ -1,4 +1,5 @@
 
+
 import { useState } from "react";
 import type { FormEvent, ReactElement } from "react";
 import "../../styles/authentication/Register.scss";
@@ -7,9 +8,9 @@ import usernameIcon from "/icons/username.png"
 import mailIcon from "/icons/mail.png"
 import passwordIcon from "/icons/password.png"
 import eyeIcon from "/icons/eye.png"
-import googleIcon from "/icons/google.png"
 import { useNavigate } from "react-router-dom";
 import { authenticate } from "../../lib/auth";
+import GoogleButton from "./GoogleButton";
 
 const Register = function (): ReactElement {
 
@@ -232,18 +233,7 @@ const Register = function (): ReactElement {
                         </div>
 
 
-                        <button
-                            type="button"
-                            className="register-google-button w-full flex items-center justify-center"
-                        >
-
-                            <img className="register-google-icon small-icon"
-                                src={googleIcon}
-                            />
-
-                            Continue with Google
-
-                        </button>
+                        <GoogleButton />
 
 
                         <div className="register-signin">

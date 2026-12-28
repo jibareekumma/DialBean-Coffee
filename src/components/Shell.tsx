@@ -1,5 +1,9 @@
+
+
 import type { ReactElement, ReactNode, RefObject } from "react";
+import { useNavigate } from "react-router-dom";
 import type { Route } from "../types/coffee";
+import { getSession, signOut } from "../lib/auth";
 import { Icon } from "./Icon";
 import type { IconName } from "./Icon";
 
@@ -44,6 +48,14 @@ export const Shell = function ({
   mainRef,
   children,
 }: ShellProps): ReactElement {
+  const navigate = useNavigate();
+  const session = getSession();
+
+  const handleSignOut = async function () {
+    await signOut();
+    navigate("/login", { replace: true });
+  };
+
   return (
     <div className="shell">
       <a className="skip-link" href="#main">
@@ -84,6 +96,11 @@ export const Shell = function ({
               <span>{signatureName}</span>
             </div>
           )}
+          {session && (
+            <button type="button" className="rail__link bg-transparent border-0 cursor-pointer" onClick={handleSignOut}>
+              <span className="rail__label">Sign out</span>
+            </button>
+          )}
         </div>
       </aside>
 
@@ -105,6 +122,11 @@ export const Shell = function ({
             <span>{item.label}</span>
           </a>
         ))}
+        {session && (
+          <button type="button" className="dock__link bg-transparent border-0 cursor-pointer" onClick={handleSignOut}>
+            <span>Sign out</span>
+          </button>
+        )}
       </nav>
     </div>
   );
